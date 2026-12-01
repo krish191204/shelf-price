@@ -1,0 +1,7 @@
+rank,sku,product,color,size,units_sold,revenue,margin_percent,price_to_charge,words,expected_units,profit_change
+1,TEE-BLK-M,Heavyweight Tee,Black,M,20,2400,56.3,110,Charge this,23,16
+2,HDY-GRY-M,Zip Hoodie,Grey,M,10,2600,55.0,245,Charge this,11,15
+3,TEE-BLK-L,Heavyweight Tee,Black,L,8,960,56.3,110,Charge this,9,6
+4,TEE-WHT-M,Heavyweight Tee,White,M,6,700,56.3,110,Charge this,7,5
+5,HDY-GRY-L,Zip Hoodie,Grey,L,4,1040,55.0,245,Charge this,4,6
+6,CAP-BLK-OS,Dad Cap,Black,OS,0,0,56.3,45,Keep this price,,

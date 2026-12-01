@@ -1,0 +1,8 @@
+Week log
+
+Order,Date,SKU,Qty,Price,Discount,Status
+P1,2026-11-02,A1,2,120,0,Completed
+P2,2026-11-03,A1,3,120,0,Completed
+P3,2026-11-04,A1,1,N/A,0,Completed
+,2026-11-05,,,,,
+Total,2026-11-06,A1,9,120,0,Completed

@@ -1,0 +1,9 @@
+Spring sheet
+
+SKU,Name,Cost,RRP,Colour,Size
+A1,Plain Tee,$40.00,120,Black,M
+TOTAL,All,0,0,,
+,,Navy,L,,
+A1,Plain Tee,45,120,Black,M
+B1,Hoodie,90,nope,Grey,M
+B1,Hoodie,90,260,Grey,L

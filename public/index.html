@@ -136,6 +136,8 @@ td.order{color:var(--charge);font-weight:600;font-variant-numeric:tabular-nums}
       <label class="f">Target margin (%)<input type="number" step="1" id="s-tg"></label>
       <label class="f">Lowest margin accepted (%)<input type="number" step="1" id="s-min"></label>
     </div>
+    <div class="row"><button class="btn" id="s-go" type="button">Update</button></div>
+    <p class="mute" id="s-msg" role="status"></p>
   </div>
   <div id="detail" class="panel" style="margin-top:18px" hidden></div>
   <h2>All products, ranked by units sold</h2>
@@ -303,9 +305,19 @@ function verdict(p){
 /* Render */
 function dash(){
   $("lede").hidden=true;show("dash");$("d-h").textContent=me.name;
-  [["oc","s-oc"],["tg","s-tg"],["min","s-min"]].forEach(([k,i])=>{$(i).value=S[k];$(i).oninput=e=>{S[k]=parseFloat(e.target.value)||0;me.set=S;saveUser(me);render()}});
+  [["oc","s-oc"],["tg","s-tg"],["min","s-min"]].forEach(([k,i])=>$(i).value=S[k]);
+  $("s-msg").textContent="";
   A=analyse();openSku=null;$("detail").hidden=true;render();window.scrollTo(0,0);
 }
+function applyNumbers(){
+  const msg=$("s-msg");
+  const oc=parseFloat($("s-oc").value),tg=parseFloat($("s-tg").value),min=parseFloat($("s-min").value);
+  if(!(oc>=0)||!(tg>=0&&tg<=99)||!(min>=0&&min<=99)){msg.textContent="Enter an overhead of 0 or more, and margins from 0 to 99.";return}
+  S.oc=oc;S.tg=tg;S.min=min;me.set=S;saveUser(me);render();
+  msg.textContent="Updated. The summary, prices, and orders now use these numbers.";
+}
+$("s-go").onclick=applyNumbers;
+["s-oc","s-tg","s-min"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyNumbers()}}));
 function render(){
   if(!A)return;
   const rev=A.ps.reduce((a,p)=>a+p.rev,0),units=A.ps.reduce((a,p)=>a+p.sold,0);

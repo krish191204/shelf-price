@@ -385,11 +385,12 @@ function disclosure(v,check){
   const bits=[];
   if(check.iqrDropped>0)bits.push("<p>Extreme prices were left out of this check.</p>");
   if(check.accepted&&grid!=null&&Math.abs(grid-check.price)>=0.5)bits.push(`<p>A fixed demand response of 2% more units per 1% price cut would suggest ${money(grid)}.</p>`);
+  bits.unshift("<p>"+checkCopy(check)+"</p>");
   const facts=[fact("Sales used",String(check.n)),fact("Different prices",String(check.distinctPrices))];
   if(check.priceMin!=null)facts.push(fact("Lowest price",moneyExact(check.priceMin)));
   if(check.priceMedian!=null)facts.push(fact("Typical price",moneyExact(check.priceMedian)));
   if(check.priceMax!=null)facts.push(fact("Highest price",moneyExact(check.priceMax)));
-  if(check.priceSd!=null)facts.push(fact("Price spread",moneyExact(check.priceSd)));
+  if(check.priceSd!=null)facts.push(fact("Price spread",moneyExact(check.priceSd)+(check.distinctPrices<=1?". Every sale was at one price":"")));
   if(check.realizedPrice!=null)facts.push(fact("Realized selling price",moneyExact(check.realizedPrice)));
   if(check.listPrice!=null)facts.push(fact("Catalog price",moneyExact(check.listPrice)));
   if(check.revenueShare!=null)facts.push(fact("Share of sales",pct(check.revenueShare)));
@@ -413,7 +414,7 @@ function quote(row){
 function priceCell(plan){return plan.price!=null?money(plan.price):"—"}
 function aboutUnits(n){const u=Math.round(n);return u===1?"1 unit":u+" units"}
 function curveCaption(plan){
-  return plan.fitted?"The line follows the prices in this file.":"Each 1% change in price moves units by about 2%.";
+  return plan.fitted?"The line follows the prices in this file.":"Same 2% rule for every product, so the line has the same shape. The prices and units on the axes are this size.";
 }
 function decisionCopy(plan){
   if(plan.unsold)return{title:money(plan.price),body:"Keep this price. This size has no sales in the file."};

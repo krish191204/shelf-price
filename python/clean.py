@@ -214,8 +214,11 @@ def clean(text):
         by_sku = {}
         for item in kept:
             sku = item["data"]["SKU"]
-            if sku in by_sku:
-                audit["notes"].append(note(by_sku[sku]["n"], "duplicate", "Repeated SKU; kept the later row"))
+            prev = by_sku.get(sku)
+            if prev is not None:
+                same = prev["data"]["Unit_Cost"] == item["data"]["Unit_Cost"] and prev["data"]["Retail_Price"] == item["data"]["Retail_Price"]
+                if not same:
+                    audit["notes"].append(note(prev["n"], "duplicate", "Repeated SKU with a different cost or price; kept the later row"))
                 folded = [row for row in folded if row["data"]["SKU"] != sku]
             by_sku[sku] = item
             folded.append(item)

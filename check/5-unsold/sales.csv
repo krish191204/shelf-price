@@ -1,0 +1,4 @@
+Order_ID,Sale_Date,SKU,Qty_Sold,Unit_Price,Discount,Status
+3001,2026-11-02,TEE-BLK-M,6,120,0,Completed
+3002,2026-11-10,TEE-BLK-M,4,120,0,Completed
+3003,2026-11-16,CAP-BLK-OS,2,45,0,Returned

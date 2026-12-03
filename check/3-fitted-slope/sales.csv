@@ -1,0 +1,9 @@
+Order_ID,Sale_Date,SKU,Qty_Sold,Unit_Price,Discount,Status
+S1,2026-11-01,B1,316,10,0,Completed
+S2,2026-11-02,B1,241,12,0,Completed
+S3,2026-11-03,B1,172,15,0,Completed
+S4,2026-11-04,B1,131,18,0,Completed
+S5,2026-11-05,B1,112,20,0,Completed
+S6,2026-11-06,B1,97,22,0,Completed
+S7,2026-11-07,B1,80,25,0,Completed
+S8,2026-11-08,B1,61,30,0,Completed

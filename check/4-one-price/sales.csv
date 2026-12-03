@@ -1,0 +1,5 @@
+Order_ID,Sale_Date,SKU,Qty_Sold,Unit_Price,Discount,Status
+2001,2026-11-02,TEE-BLK-M,5,120,0,Completed
+2002,2026-11-08,TEE-BLK-M,5,120,0,Completed
+2003,2026-11-14,TEE-BLK-M,5,120,0,Completed
+2004,2026-11-20,TEE-BLK-M,5,120,0,Completed

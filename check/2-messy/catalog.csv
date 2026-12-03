@@ -1,0 +1,9 @@
+Spring sheet
+
+SKU,Product_Name,Category,Color,Size,Unit_Cost,Retail_Price
+A1,Plain Tee,Tops,Black,M,40,120
+TOTAL,All,Tops,Black,M,0,0
+,,,
+A1,Plain Tee,Tops,Black,M,45,120
+B1,Hoodie,Outerwear,Grey,M,90,nope
+B1,Hoodie,Outerwear,Grey,L,90,260
